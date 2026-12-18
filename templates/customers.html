@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Customers</title>
+</head>
+<body>
+    <h1>Customers Page</h1>
+    <p>Welcome to the customer management section.</p>
+     <a href="/">Go Home</a>
+     <!DOCTYPE html>
+<html>
+<head>
+    <title>Customer Registration</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>Register a Customer</h1>
+
+    <form method="POST" action="/customers">
+
+        <label>Customer Name:</label>
+        <input type="text" name="name" placeholder="Enter your name" required>
+
+        <br><br>
+
+        <label>Email Address:</label>
+        <input type="email" name="email" placeholder="Enter your email" required>
+
+        <br><br>
+
+        <button type="submit">Register Customer</button>
+
+    </form>
+
+    <br>
+    <a href="/">Go Home</a>
+
+</body>
+</html>
+</html>

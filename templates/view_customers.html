@@ -1,0 +1,62 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Customers</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <h1>Registered Customers</h1>
+
+    <table border="1" cellpadding="10">
+
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for customer in customers %}
+
+        <tr>
+            <td>{{ customer[0] }}</td>
+            <td>{{ customer[1] }}</td>
+            <td>{{ customer[2] }}</td>
+
+            <td>
+                <!-- Edit button -->
+                <a href="/edit_customer/{{ customer[0] }}">Edit</a>
+
+                |
+
+                <!-- Delete button -->
+                <form action="/delete_customer/{{ customer[0] }}"
+                      method="POST"
+                      style="display:inline;">
+
+                    <button type="submit">Delete</button>
+
+                </form>
+
+            </td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    <br>
+
+    <a href="/customers">Register New Customer</a>
+
+    <br><br>
+
+    <a href="/">Back to Home</a>
+
+</body>
+</html>
